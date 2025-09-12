@@ -1,0 +1,36 @@
+name: CI_with_Jest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [14.x]
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+      
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v1 
+        with:
+          node-version: ${{ matrix.node-version }}
+      
+      - name: Install dependencies (React app)
+        working-directory: ./worksheet2/my-react-app
+        run: npm install
+      
+      - name: Run Jest tests (React app)
+        working-directory: ./worksheet2/my-react-app
+        run: npm test -- --watchAll=false
+      
+      - name: Build React app
+        working-directory: ./worksheet2/my-react-app
+        run: npm run build
