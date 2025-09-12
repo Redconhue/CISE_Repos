@@ -1,0 +1,45 @@
+name: CI_with_Jest #  workflow名称（自定义）
+
+# 触发器：推送到main分支 或 发起PR到main分支时触发
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 任务组（一个workflow可包含多个job，此处仅一个build job）
+jobs:
+  build:
+    runs-on: ubuntu-latest # 运行环境：最新版Ubuntu系统
+    
+    # 矩阵配置（可指定多个Node版本，此处仅用14.x）
+    strategy:
+      matrix:
+        node-version: [14.x]
+    
+    # 任务步骤（按顺序执行）
+    steps:
+      # 步骤1：拉取仓库代码到运行环境
+      - name: Checkout repository
+        uses: actions/checkout@v2 # 使用官方的checkout动作
+      
+      # 步骤2：安装指定版本的Node.js
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v1 # 使用官方的setup-node动作
+        with:
+          node-version: ${{ matrix.node-version }} # 引用矩阵中的Node版本
+      
+      # 步骤3：进入React前端目录，安装依赖
+      - name: Install dependencies (React app)
+        working-directory: ./worksheet2/my-react-app # 指定工作目录（前端项目路径）
+        run: npm install # 安装前端项目依赖
+      
+      # 步骤4：运行React前端的Jest测试
+      - name: Run Jest tests (React app)
+        working-directory: ./worksheet2/my-react-app
+        run: npm test -- --watchAll=false # --watchAll=false：非交互模式（避免卡住）
+      
+      # 步骤5：构建React前端（可选，验证生产构建是否正常）
+      - name: Build React app
+        working-directory: ./worksheet2/my-react-app
+        run: npm run build
