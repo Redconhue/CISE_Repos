@@ -1,0 +1,78 @@
+// 表单容器：纵向布局，限制最大宽度
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  margin: 2rem 0;
+}
+
+// 表单输入项：padding与margin控制间距
+.formItem {
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  &:focus {
+    outline: none;
+    border-color: #0a2463; // 聚焦时深蓝色边框
+    box-shadow: 0 0 0 2px rgba(10, 36, 99, 0.2);
+  }
+}
+
+// 文本域：最小高度，支持换行
+.formTextArea {
+  @extend .formItem;
+  min-height: 120px;
+  resize: vertical; // 仅允许垂直调整大小
+}
+
+// 动态作者输入项：横向布局（输入框+删除按钮）
+.arrayItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+// 按钮：统一样式，区分添加/删除/提交按钮
+.buttonItem {
+  width: 3rem;
+  height: 3rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &.add {
+    background-color: #0a2463;
+    color: white;
+    margin-left: auto; // 右对齐添加按钮
+  }
+  &.remove {
+    background-color: #dc3545;
+    color: white;
+    margin-left: 1rem; // 删除按钮在输入框右侧
+  }
+  &.submit {
+    @extend .formItem;
+    background-color: #0a2463;
+    color: white;
+    border: none;
+    cursor: pointer;
+    &:hover {
+      background-color: #081e4b; // hover时加深颜色
+    }
+  }
+}
+
+// 标签：与输入项对齐
+// 标签：与输入项对齐
+.formLabel {  // 这里从label改为.formLabel
+  margin-top: 1rem;
+  font-weight: 500;
+  color: #333;
+  display: block; // 确保margin-top生效
+}
