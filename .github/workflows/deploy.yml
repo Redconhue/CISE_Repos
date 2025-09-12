@@ -1,0 +1,36 @@
+name: Production Deployment
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+# 触发条件：PR合并到main分支
+on:
+  pull_request:
+    branches: ["main"]
+    types: [closed] # PR关闭时触发
+
+jobs:
+  # 步骤1：运行测试（仅当PR合并时）
+  Test:
+    if: github.event.pull_request.merged == true # 仅合并时运行
+    uses: .//.github/workflows/test.yml
+
+  # 步骤2：生产部署（依赖测试通过）
+  Deploy-Production:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    needs: Test
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Vercel CLI
+        run: npm install --global vercel@canary
+      # 拉取生产环境配置
+      - name: Pull Vercel Env (Production)
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      # 构建生产版本
+      - name: Build Production
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      # 部署到生产环境
+      - name: Deploy Production
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
