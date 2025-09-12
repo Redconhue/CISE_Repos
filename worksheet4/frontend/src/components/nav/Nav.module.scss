@@ -1,0 +1,60 @@
+// 导航栏容器：深蓝色背景、横向布局
+.navbar {
+  display: flex;
+  position: relative;
+  top: 0;
+  flex-direction: row;
+  width: 100%;
+  background-color: #0a2463; // 深蓝色
+  align-items: center;
+  color: aliceblue; // 白色文字
+  font-size: 1.2rem;
+  font-weight: 500;
+  height: 3rem;
+}
+
+// 导航项：默认不可点击，padding控制间距
+.navitem {
+  position: relative;
+  padding: 0 1rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  cursor: default;
+  white-space: nowrap; // 防止文字换行
+}
+
+// 可点击导航项：hover时背景变暗
+.clickable {
+  @extend .navitem;
+  cursor: pointer;
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1); // 半透明白色背景
+  }
+}
+
+// 下拉菜单容器：默认隐藏，hover时显示
+.dropdown_container {
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #0a2463;
+  position: absolute;
+  top: 100%; // 位于导航项下方
+  left: 0;
+  width: 150px;
+  z-index: 100; // 确保菜单在最上层
+}
+
+// 下拉导航项：hover时显示菜单
+.dropdown {
+  @extend .clickable;
+  &:hover .dropdown_container {
+    visibility: visible;
+  }
+}
+
+// 右对齐导航项（如用户头像，本作业暂用）
+.end {
+  margin-left: auto;
+}

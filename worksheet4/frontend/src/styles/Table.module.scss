@@ -1,0 +1,43 @@
+// 表格容器：溢出滚动，避免列过多导致页面变形
+.sortable-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  overflow-x: auto;
+  display: block;
+}
+
+// 表头：深蓝色背景，白色文字
+.table-header {
+  background-color: #0a2463;
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 500;
+}
+
+// 表格行：交替背景色，hover时高亮
+.table-row {
+  border-bottom: 1px solid #e0e0e0;
+  &:nth-child(even) {
+    background-color: #f9f9f9; // 偶数行浅灰色背景
+  }
+  &:hover {
+    background-color: #f0f7ff; // hover时浅蓝色背景
+  }
+}
+
+// 表格单元格：padding控制间距
+.table-cell {
+  padding: 1rem;
+  color: #333;
+}
+
+// DOI链接：蓝色文字，hover时下划线
+.doi-link {
+  color: #0066cc;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
